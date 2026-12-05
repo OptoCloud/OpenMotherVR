@@ -156,7 +156,15 @@ Rendering
 
 Quality of life
 - In-headset settings for the new options in the MotherVR menu
-- Test and support the 2020 build (current Steam, GOG, Epic)
+- Test and support the other game builds. GRAND 0.6.3 tells three apart
+  by a CRC of `AI.exe`: Steam (its addresses are our 2015 table), Epic
+  (agrees with our 2020 table everywhere both cover) and GOG (a third
+  build: no address matches Steam's). Its Steam-to-Epic/GOG map
+  (129 sites; local notes `archive/dumps-grand/11_grand_063_*`) gives
+  candidate 2020 RVAs for 36 rows of `src/game/addresses.h` that are 0
+  today, and GOG RVAs for the same 129 sites. Both wait on a 2020 and a
+  GOG `AI.exe` to verify the bytes against; GOG also needs its own
+  `GameBuild` and address tables.
 - A hotkey to disable VR (crash records are in v1)
 - Per-controller button glyphs (Index, Quest, WMR) in the UI
 - Discord Rich Presence: the area and what the player is doing (done;
