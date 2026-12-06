@@ -84,6 +84,7 @@
 
          page = this._motherControlsItem.page;
          this.motherV2Toggle(page,"InteractionAwareTurning","No Turning During Interactions","mvr_interactionawareturning","The stick does not turn you at keypads, terminals, levers and other interactions");
+         this.motherV2Toggle(page,"TurnOnlyStick","Turn-Only Stick","mvr_turnonlystick","The right stick only turns: pushing it up or down does not change the weapon");
          this.motherV2Toggle(page,"DpadEmulation","D-Pad Emulation","mvr_dpademulation","The left stick is the D-pad in menus and interactions, or while you hold its click");
          this.motherV2Toggle(page,"RecenterGesture","Recenter Gesture","mvr_recentergesture","Hold both grips with both hands at your face to recenter");
          this.motherV2Toggle(page,"HudToggleGesture","HUD Toggle Gesture","mvr_hudtogglegesture","Left hand at your head and Map Menu hides or shows the HUD, prompts included");
@@ -529,6 +530,11 @@
       public function setMotherInteractionAwareTurning(param1:Boolean) : void
       {
          this.motherV2Set("InteractionAwareTurning",param1);
+      }
+
+      public function setMotherTurnOnlyStick(param1:Boolean) : void
+      {
+         this.motherV2Set("TurnOnlyStick",param1);
       }
 
       public function setMotherDpadEmulation(param1:Boolean) : void

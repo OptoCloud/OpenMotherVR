@@ -286,15 +286,16 @@ TEST_CASE("v2 list and switch commands") {
     CHECK(apply_command(s, "mvr_bodyvisible", "4").kind == Kind::Refused);
 
     for (const char* name :
-         {"mvr_snapturnfade", "mvr_interactionawareturning", "mvr_dpademulation", "mvr_recentergesture",
-          "mvr_hudtogglegesture", "mvr_holstergestures", "mvr_hidinglean", "mvr_holdbreathgesture",
-          "mvr_controllerglyphs", "mvr_vroffhotkey", "mvr_crashsafelog", "mvr_hands", "mvr_wristhealth",
-          "mvr_haptics", "mvr_roomscale", "mvr_realcrouch"}) {
+         {"mvr_snapturnfade", "mvr_interactionawareturning", "mvr_turnonlystick", "mvr_dpademulation",
+          "mvr_recentergesture", "mvr_hudtogglegesture", "mvr_holstergestures", "mvr_hidinglean",
+          "mvr_holdbreathgesture", "mvr_controllerglyphs", "mvr_vroffhotkey", "mvr_crashsafelog", "mvr_hands",
+          "mvr_wristhealth", "mvr_haptics", "mvr_roomscale", "mvr_realcrouch"}) {
         CHECK(apply_command(s, name, "1").kind == Kind::Applied);
         CHECK(apply_command(s, name, "2").kind == Kind::Refused);
     }
     CHECK(s.comfort.snap_turn_fade);
     CHECK(s.controls.crash_safe_log);
+    CHECK(s.controls.turn_only_stick);
     CHECK(s.hands.enabled);
     CHECK(s.hands.haptics.enabled);
     CHECK(s.body.real_crouch);
@@ -578,10 +579,10 @@ TEST_CASE("the settings push sets every variable, then the controls help") {
                       "setMotherToggleGrips=false",
                       "setMotherToggleCrouch=false",
                   });
-    // Then the v2 pages: 38 settings, 3 page states, the 8 settings of the
+    // Then the v2 pages: 39 settings, 3 page states, the 8 settings of the
     // Graphics page and the 12 of the Interaction and HUD pages (pushed
     // before the help rows, which the page shows on its own sub-page).
-    constexpr std::size_t kPagePushes = 38 + 3 + 8 + 12;
+    constexpr std::size_t kPagePushes = 39 + 3 + 8 + 12;
     CHECK(vars.calls[14] == "setMotherSmoothTurnSpeed=0.000000");
     CHECK(vars.calls[14 + kPagePushes] == "addMotherViewControl=Move|L Touchpad");
     CHECK(vars.calls.size() == 14 + kPagePushes + schemes.control_help().size());

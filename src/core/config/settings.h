@@ -121,6 +121,7 @@ struct ControlsSettings {
     bool hold_breath_gesture       = false;
     bool controller_glyphs         = false;
     bool vr_off_hotkey             = false;
+    bool turn_only_stick           = false; // the right stick's Y selects no weapon (22 §4.6)
     // Read at attach: applies from the next launch.
     bool crash_safe_log = false;
 };

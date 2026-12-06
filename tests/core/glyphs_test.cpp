@@ -349,6 +349,19 @@ TEST_CASE("rows of v2 features, appended while their keys are on (22 §10.3)") {
     schemes.set(ControlScheme::Thumbstick);
     CHECK(schemes.control_help().size() == 16u);
 
+    // 22 §10.3: a turn-only stick (4.6) drops the stick's weapon rows (04
+    // §5.7 rows 13 and 14), in the v1 sets and the families' alike.
+    controls.turn_only_stick = true;
+    HelpRows stick_rows      = schemes.control_help();
+    REQUIRE(stick_rows.size() == 14u);
+    CHECK_FALSE(has_row(stick_rows, "Next Weapon\tRight Thumbstick Up"));
+    CHECK_FALSE(has_row(stick_rows, "Previous Weapon\tRight Thumbstick Down"));
+    CHECK(std::string_view{stick_rows[12]} == "Map Menu\tX");
+    schemes.set(ControlScheme::Touchpad);
+    CHECK(schemes.control_help().size() == 13u); // the wand has no weapon rows
+    schemes.set(ControlScheme::Thumbstick);
+    controls.turn_only_stick = false;
+
     controls.dpad_emulation      = true;
     controls.recenter_gesture    = true;
     controls.hud_toggle_gesture  = true;

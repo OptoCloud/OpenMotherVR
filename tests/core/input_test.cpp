@@ -421,6 +421,47 @@ TEST_CASE("the control mapper: look Y only during an interaction") {
     CHECK(player.digital[pa::kNextWeapon] == 1);
 }
 
+// 22 §4.6, acceptance item 20: with Controls.TurnOnlyStick the right stick's
+// Y selects no weapon; turning and the look Y of an interaction stay.
+TEST_CASE("the control mapper: a turn-only stick selects no weapon") {
+    omvr::tests::MapperRig rig;
+    const ActionTier& player     = rig.pad.tiers()[game::kPlayerMap];
+    namespace pa                 = game::player_action;
+    constexpr int kLookY         = 2;
+    rig.controls.turn_only_stick = true;
+
+    Controls up;
+    up.turn = {0.0f, 0.9f};
+    rig.mapper.write(up, false);
+    CHECK(player.digital[pa::kNextWeapon] == 0);
+    Controls down;
+    down.turn = {0.0f, -0.9f};
+    rig.mapper.write(down, false);
+    CHECK(player.digital[pa::kPrevWeapon] == 0);
+
+    // A sideways push still turns, as with the key off.
+    Controls side;
+    side.turn = {0.9f, 0.1f};
+    rig.mapper.write(side, false);
+    const float turn_on = player.analog[pa::kTurn];
+    CHECK(turn_on != 0.0f);
+    rig.controls.turn_only_stick = false;
+    rig.mapper.write(side, false);
+    CHECK(player.analog[pa::kTurn] == turn_on);
+
+    // A lever still gets the stick's Y.
+    rig.controls.turn_only_stick = true;
+    REQUIRE(rig.interactions.on_event("start_interaction"));
+    rig.mapper.write(down, false);
+    CHECK(player.analog[kLookY] == doctest::Approx(-0.9f));
+    REQUIRE(rig.interactions.on_event("stop_interaction"));
+
+    // Off again: v1's weapon selection (04 §5.3).
+    rig.controls.turn_only_stick = false;
+    rig.mapper.write(up, false);
+    CHECK(player.digital[pa::kNextWeapon] == 1);
+}
+
 TEST_CASE("the control mapper: grips hold, or toggle") {
     omvr::tests::MapperRig rig;
     const ActionTier& player = rig.pad.tiers()[game::kPlayerMap];

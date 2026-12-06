@@ -58,7 +58,7 @@ Vec2 move_value(const Controls& c) noexcept {
 }
 
 GameActions game_actions(const Controls& c, bool near_head, bool snap_rotation, bool aim, bool tracker,
-                         bool interacting) noexcept {
+                         bool interacting, bool turn_only_stick) noexcept {
     const TouchpadRegions stick = decode_touchpad(c.turn, false);
     GameActions a;
     const Vec2 move = move_value(c);
@@ -69,8 +69,9 @@ GameActions game_actions(const Controls& c, bool near_head, bool snap_rotation, 
     // an interaction the stick's Y is the game's look Y and cycles no weapon
     // (one owner per input). Outside interactions pitch comes from the head.
     a.look_y = interacting ? c.turn.y : 0.0f;
-    // Sticks also select weapons up and down (04 §5.3).
-    const bool weapon_stick = !c.touchpad_scheme && !stick.horizontal && !interacting;
+    // Sticks also select weapons up and down (04 §5.3), unless the stick is
+    // left to turning (22 §4.6).
+    const bool weapon_stick = !c.touchpad_scheme && !stick.horizontal && !interacting && !turn_only_stick;
     a.next_weapon           = weapon_stick && c.turn.y > kWeaponStickDeflection;
     a.prev_weapon           = weapon_stick && c.turn.y < -kWeaponStickDeflection;
     a.flashlight            = c.flashlight || (c.interact && near_head);
@@ -219,7 +220,7 @@ void ControlMapper::write(const Controls& in, bool near_head) noexcept {
     const bool aim      = toggle ? grips_.aim() : c.grip_r;
     const bool tracker  = toggle ? grips_.tracker() : c.grip_l && !c.radial;
     GameActions actions = game_actions(c, near_head, deps_.input.snap_rotation, aim, tracker,
-                                       deps_.interactions.in_interaction());
+                                       deps_.interactions.in_interaction(), deps_.controls.turn_only_stick);
     apply_gestures(actions, gestures);
 
     auto& tiers = deps_.pad.tiers();

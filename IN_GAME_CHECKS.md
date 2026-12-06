@@ -192,6 +192,14 @@ side of the head and Map hides or shows the HUD (`[diag] hud: ...`).
       {"InteractionAwareTurning": true}`: the right stick does not turn
       you at a keypad or terminal; the next flick after it turns. Log:
       `[input] turning blocked: interaction (keypad)`, then `unblocked`.
+- [ ] **Turn-only stick.** Thumbstick controllers, Options > MotherVR >
+      Controls > `Turn-Only Stick` on (second item): pushing the right
+      stick straight up or down in play changes no weapon; turning still
+      works; the radial menu still selects weapons; at a two-handed lever
+      the stick pushed down still pulls it; View Controls has no
+      `Next Weapon` / `Previous Weapon` row. Off again: the stick changes
+      weapons. Log: `[script_bridge] Controls.TurnOnlyStick changed to
+      true by command` (spec 22 r13 §4.6, item 20).
 - [ ] **Breathing game.** Hide in a locker until the breath prompt: the
       log shows `Start_Breathing_Game` / `End_Breathing_Game` with
       `breathing true` / `false`, and turning is blocked while it runs.

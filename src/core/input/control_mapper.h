@@ -20,7 +20,7 @@ struct ControlMapperDeps {
     VirtualPad& pad;
     ControlSchemes& schemes;
     const config::InputSettings& input;
-    const config::ControlsSettings& controls; // Controls.DpadEmulation (22 §7)
+    const config::ControlsSettings& controls; // Controls.DpadEmulation (22 §7), TurnOnlyStick (22 §4.6)
     const ports::StickContext& stick;         // where the left stick is free for the d-pad
     const InteractionState& interactions;     // look Y and weapon cycling (04 §5.8.5)
     const diag::ports::Clock& clock;          // the d-pad modifier's hold

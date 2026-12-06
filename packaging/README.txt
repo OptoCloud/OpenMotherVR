@@ -173,6 +173,12 @@ Playing
     while you use a keypad, terminal, lever or other interaction, during
     the breathing game while hiding, and in cutscenes; mouse look still
     works. Default false.
+  - "TurnOnlyStick": true leaves the right stick to turning: pushing it
+    up or down no longer changes the weapon, so a turn that is not quite
+    sideways cannot swap your weapon by accident. Choose weapons with the
+    radial menu (right stick click), the d-pad or the holsters instead.
+    Interactions that need the stick pushed down, such as levers, still
+    work. Default false.
   - "DpadEmulation": true makes the left stick a d-pad in menus, during
     interactions and the breathing game while hiding, and in play while
     you hold the left stick click (sprint) for a moment; on Vive wands,

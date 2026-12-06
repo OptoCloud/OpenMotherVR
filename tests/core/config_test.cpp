@@ -70,6 +70,7 @@ TEST_CASE("v2 keys: defaults give v1 (spec 22 §3.1, 21 §15)") {
     CHECK(s.comfort.standing_eye_height == 0.0f);
     CHECK(s.comfort.world_scale == 1.0f);
     CHECK_FALSE(s.controls.interaction_aware_turning);
+    CHECK_FALSE(s.controls.turn_only_stick);
     CHECK_FALSE(s.controls.vr_off_hotkey);
     CHECK_FALSE(s.controls.crash_safe_log);
     CHECK_FALSE(s.hands.enabled);
@@ -374,9 +375,9 @@ TEST_CASE("describe names each setting by its key path") {
 }
 
 TEST_CASE("the settings table: commands and their rules") {
-    // 15 of v1 and Discord, 38 of the v2 pages, 8 Graphics, 13 Interaction and
+    // 15 of v1 and Discord, 39 of the v2 pages, 8 Graphics, 13 Interaction and
     // Hud, and the 3 file-only Graphics keys of spec 24 r11
-    CHECK(settings_table().size() == 77);
+    CHECK(settings_table().size() == 78);
     const SettingRow* row = find_command("mvr_pixelscale");
     REQUIRE(row != nullptr);
     CHECK(row->rule == CommandRule::PixelScale);
@@ -428,7 +429,7 @@ TEST_CASE("the settings table: every v2 key has its own command and push") {
         CHECK(row.push.starts_with("setMother"));
         CHECK(pushes.insert(row.push).second);
     }
-    CHECK(v2_rows == 58);
+    CHECK(v2_rows == 59);
     CHECK(find_command("mvr_streamingtextureheap")->rule == CommandRule::Integer);
     CHECK(find_command("mvr_streamingmodelheap")->path == "Graphics.StreamingModelHeapMB");
     CHECK(find_command("mvr_smoothturnspeed")->rule == CommandRule::Number);

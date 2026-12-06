@@ -8,6 +8,8 @@
 #include "core/input/glyph_ids.h"
 #include "game/constants.h"
 
+#include <iterator>
+
 namespace omvr::core::input {
 
 struct ControlSchemes::HelpSet {
@@ -254,7 +256,11 @@ void ControlSchemes::apply() noexcept {
 HelpRows ControlSchemes::control_help() const noexcept {
     const HelpSet& set = *help_.load(std::memory_order_acquire);
     HelpRows rows;
-    for (const auto part : set.parts) rows.append(part);
+    for (const auto part : set.parts) {
+        // A stick left to turning selects no weapon, so its rows go (22 §10.3).
+        if (controls_.turn_only_stick && part.data() == std::data(kWeaponStickHelp)) continue;
+        rows.append(part);
+    }
     // The rows of v2 features, whatever Controls.ControllerGlyphs says.
     if (controls_.dpad_emulation) rows.push_back(set.wand_style ? kDpadRowWand : kDpadRow);
     if (controls_.recenter_gesture) rows.push_back(kRecenterRow);
