@@ -295,6 +295,13 @@ built yet: those keys do nothing.
 Set `"Hands": {"Enabled": true}`, before starting or in the menu (the aim
 poses are always declared). Try on OpenVR and OpenXR.
 
+- [ ] **Full reach, both arms.** With `DebugOptions` on, stretch each arm
+      fully forward, then out to the side, left then right: the game's left
+      arm straightens as far as the right one and follows the controller to
+      full reach, and both elbows sit naturally (not flipped up or
+      pointing in). The hand-pose debug lines show the two hands reaching
+      the same distance from the head. (Another VR mod had a left hand that
+      could not stretch fully; check that ours does not.)
 - [ ] **Defaults.** With hands off: no `[hook] hands` lines; on OpenVR the
       log reads `+ 4 hand poses` (the aim poses are always declared).
 - [ ] **Installed.** With hands on: `+ 4 hand poses` (OpenVR), `[hook]
