@@ -1,4 +1,4 @@
-<!-- Provenance: game analysis of AI.exe 2015 (PE timestamp 0x54E3199D) by the spec side: the input action name table and its indices, the game's UI object lookup and the HUD movies' hide and show methods, the hiding place's breathing-game messages passed to the script event tap, the peek action and the CameraPeek tuning names; the game's own data files (`DATA\INPUT.XML` default bindings, `DATA\UI.PAK` movies that define the HUD hide functions); game facts of the v1 documents 02 to 14, cited by section; game facts located with the help of an analysis of another mod and verified in the 2015 `AI.exe` by the spec side; requirements are proposals of this project, pending user confirmation where marked [proposal]; user requirements of the v2 roadmap (smooth turning, comfort options, seated and standing play, gestures, per-controller glyphs, OpenXR as the default runtime, a way to turn VR off, crash-safe logging); public OpenVR, OpenXR, D3D11 and Win32 documentation. 2020 values: none, every 2020 address is `?` and every feature here stays off on the 2020 build; r2: v1's crash record (11 r3 §6.1) taken as the base of the crash-safe log's crash event (project decision of spec r6); r3: second clean-room review: the crash event stated as the state that must hold, at the level of v1's crash record; the gestures and d-pad emulation stated as results with this project's reasons; the HUD game facts of 2.4 re-read by the spec side in the 2015 `AI.exe` and reconciled with 23 (the pending flag of each HUD object, the objects the game's own hide and show touch); this document is the one owner of seated and standing play and the calibration (21 reads them); `EnhancedMode` gates 21 to 24 (20 §1.3; removed in r6); lever interactions own the grips, the move action and turning (23 §3.2). r4 (spec r7 cross-check): the game's event tap function named `ScriptEventTap` and the tracked state the logging of game script events, as 11 §5 now does; the flush thread's exit rule follows 12 §7 (at process exit only the detach line is logged); the change listed for 11 states the crash event's level and timing as §14 does. r5 (CLEANROOM r3, what a player sees may be stated exactly): the v2 options pages given exactly (the `Enhanced Mode` entry and its place on the `MotherVR` page, replaced in r6 by one entry per page, one sub-page per settings section, item order, labels, control kinds, value names, display formats, description lines, greying and hiding rules, the calibration's texts), the glyph designs per controller family in v1's look with a hand mark, the controls help rows per family and for v2 features, and the welcome text once OpenXR is the default, each a project text in the style of the v1 page players know, with its reason; the game's own Camera Speed label and description and its longest stock menu description read by the spec side from `DATA\TEXT\ENGLISH\UI.TXT` and the stock menu movies of the player's `UI.PAK`; the VR-off hotkey's page state stated as v1's (no new text). r6 (user decision of 2026-10-16): no master switch: the `EnhancedMode` key, its toggle, the `Enhanced Mode` entry and page and the greying that depended on it are removed; each key applies on its own with its v1 value as default (20 §1.3); the `MotherVR` page gains the seven v2 sub-page entries directly, after `Input` and before `Dev. Debug Options` (12.1). r7: Valve's public Steam Frame input documentation (a controller with a physical d-pad); a tester's report on a Steam Frame (its d-pad toggled the flashlight instead of moving through menus); project decisions with their reasons inline: a controller's own d-pad drives the d-pad actions whatever `Controls.DpadEmulation` is (04 §5.8.1); the d-pad modifier is Sprint's control rather than an input of its own. r8: the breathing game's tutorial texts and the head-tracking option text read by the spec side from `DATA\TEXT\ENGLISH\UI.TXT` (the inputs that lean and hold breath in a hiding place, 2.3), so 9.2 and 9.3 are no longer kept off; project decisions with their reasons inline: the axes the head's lean drives (9.2), a holster press while holsters are off, an interaction beginning during a holster hold, the recenter gesture not counting a grip a holster holds (8.2, 8.4); acceptance items 18 and 19. r9: the Steam Frame as a glyph family (10.1 to 10.3: its identification, its prompts' designs and the bumper and View designs, its controls help rows, from 04 r9's Frame controls); project decisions with their reasons inline: the per-hand rule for two families that put a function on different hands and for a hand not identified yet, the d-pad glyphs of 7 with `Controls.ControllerGlyphs` off, a controller's own d-pad keeping the game's d-pad glyphs, the family change logged; the hiding rows of 10.3 no longer wait for 9.2 and 9.3 (r8). r10 (spec-side game analysis, static, 23 r6): 8.3 tells the game's own HUD hide from the mod's by wrapping the scripted HUD entity's methods. r11 (a tester's log, OpenXR with Index controllers): the chest and left-hip holster zones of 8.4 moved off the hands' ordinary hold and rest positions (project decision, reason in 8.4); acceptance item 11 names those positions. r12 (a comparison of this document's controls and comfort with the behaviour of another VR mod for the game, whose game facts were verified in the 2015 `AI.exe` by the spec side): no requirement changes; the alternatives considered and the reasons this document keeps its own choices (new 8.5); the look stick's Y during interactions now in 04 r10 §5.8.5, which the lever mapping of 23 §3.2 and the d-pad emulation of 7 leave as they are (section 20). Revision: r12 -->
+<!-- Provenance: game analysis of AI.exe 2015 (PE timestamp 0x54E3199D) by the spec side: the input action name table and its indices, the game's UI object lookup and the HUD movies' hide and show methods, the hiding place's breathing-game messages passed to the script event tap, the peek action and the CameraPeek tuning names; the game's own data files (`DATA\INPUT.XML` default bindings, `DATA\UI.PAK` movies that define the HUD hide functions); game facts of the v1 documents 02 to 14, cited by section; game facts located with the help of an analysis of another mod and verified in the 2015 `AI.exe` by the spec side; requirements are proposals of this project, pending user confirmation where marked [proposal]; user requirements of the v2 roadmap (smooth turning, comfort options, seated and standing play, gestures, per-controller glyphs, OpenXR as the default runtime, a way to turn VR off, crash-safe logging); public OpenVR, OpenXR, D3D11 and Win32 documentation. 2020 values: none, every 2020 address is `?` and every feature here stays off on the 2020 build; r2: v1's crash record (11 r3 §6.1) taken as the base of the crash-safe log's crash event (project decision of spec r6); r3: second clean-room review: the crash event stated as the state that must hold, at the level of v1's crash record; the gestures and d-pad emulation stated as results with this project's reasons; the HUD game facts of 2.4 re-read by the spec side in the 2015 `AI.exe` and reconciled with 23 (the pending flag of each HUD object, the objects the game's own hide and show touch); this document is the one owner of seated and standing play and the calibration (21 reads them); `EnhancedMode` gates 21 to 24 (20 §1.3; removed in r6); lever interactions own the grips, the move action and turning (23 §3.2). r4 (spec r7 cross-check): the game's event tap function named `ScriptEventTap` and the tracked state the logging of game script events, as 11 §5 now does; the flush thread's exit rule follows 12 §7 (at process exit only the detach line is logged); the change listed for 11 states the crash event's level and timing as §14 does. r5 (CLEANROOM r3, what a player sees may be stated exactly): the v2 options pages given exactly (the `Enhanced Mode` entry and its place on the `MotherVR` page, replaced in r6 by one entry per page, one sub-page per settings section, item order, labels, control kinds, value names, display formats, description lines, greying and hiding rules, the calibration's texts), the glyph designs per controller family in v1's look with a hand mark, the controls help rows per family and for v2 features, and the welcome text once OpenXR is the default, each a project text in the style of the v1 page players know, with its reason; the game's own Camera Speed label and description and its longest stock menu description read by the spec side from `DATA\TEXT\ENGLISH\UI.TXT` and the stock menu movies of the player's `UI.PAK`; the VR-off hotkey's page state stated as v1's (no new text). r6 (user decision of 2026-10-16): no master switch: the `EnhancedMode` key, its toggle, the `Enhanced Mode` entry and page and the greying that depended on it are removed; each key applies on its own with its v1 value as default (20 §1.3); the `MotherVR` page gains the seven v2 sub-page entries directly, after `Input` and before `Dev. Debug Options` (12.1). r7: Valve's public Steam Frame input documentation (a controller with a physical d-pad); a tester's report on a Steam Frame (its d-pad toggled the flashlight instead of moving through menus); project decisions with their reasons inline: a controller's own d-pad drives the d-pad actions whatever `Controls.DpadEmulation` is (04 §5.8.1); the d-pad modifier is Sprint's control rather than an input of its own. r8: the breathing game's tutorial texts and the head-tracking option text read by the spec side from `DATA\TEXT\ENGLISH\UI.TXT` (the inputs that lean and hold breath in a hiding place, 2.3), so 9.2 and 9.3 are no longer kept off; project decisions with their reasons inline: the axes the head's lean drives (9.2), a holster press while holsters are off, an interaction beginning during a holster hold, the recenter gesture not counting a grip a holster holds (8.2, 8.4); acceptance items 18 and 19. r9: the Steam Frame as a glyph family (10.1 to 10.3: its identification, its prompts' designs and the bumper and View designs, its controls help rows, from 04 r9's Frame controls); project decisions with their reasons inline: the per-hand rule for two families that put a function on different hands and for a hand not identified yet, the d-pad glyphs of 7 with `Controls.ControllerGlyphs` off, a controller's own d-pad keeping the game's d-pad glyphs, the family change logged; the hiding rows of 10.3 no longer wait for 9.2 and 9.3 (r8). r10 (spec-side game analysis, static, 23 r6): 8.3 tells the game's own HUD hide from the mod's by wrapping the scripted HUD entity's methods. r11 (a tester's log, OpenXR with Index controllers): the chest and left-hip holster zones of 8.4 moved off the hands' ordinary hold and rest positions (project decision, reason in 8.4); acceptance item 11 names those positions. r12 (a comparison of this document's controls and comfort with the behaviour of another VR mod for the game, whose game facts were verified in the 2015 `AI.exe` by the spec side): no requirement changes; the alternatives considered and the reasons this document keeps its own choices (new 8.5); the look stick's Y during interactions now in 04 r10 §5.8.5, which the lever mapping of 23 §3.2 and the d-pad emulation of 7 leave as they are (section 20). r13 (user requirement of 2026-12-06, with its reason inline): a setting that leaves the right stick to turning only, so that a turn pushed a little up or down does not change the weapon (4.6); its key, page item, controls help rule, acceptance item and choice against the alternative of removing stick weapon selection outright (8.5). Revision: r13 -->
 
 # 22. Controls and comfort (v2)
 
@@ -48,6 +48,7 @@ marked **[proposal]** with a one-line reason.
 | snap-turn repeat interval | `Comfort.SnapTurnRepeatMs` | 300 | 4.3 |
 | a short fade at each snap step | `Comfort.SnapTurnFade` | false | 4.3 |
 | no turning during interactions | `Controls.InteractionAwareTurning` | false | 4.4 |
+| the right stick only turns (no weapon selection) | `Controls.TurnOnlyStick` | false | 4.6 |
 | comfort vignette | `Comfort.Vignette` | 0 (off) | 5 |
 | seated or standing play | `Comfort.PlayMode` | `"Seated"` | 6.1 |
 | calibrated standing eye height | `Comfort.StandingEyeHeight` | 0 (not calibrated) | 6.2 |
@@ -277,6 +278,7 @@ keys with their values.
 | `Comfort.StandingEyeHeight` | number | 0 | 0 (not calibrated) or 1.0 to 2.2 (metres); anything else becomes 0 | at once |
 | `Comfort.WorldScale` | number | 1.0 | 0.5 to 1.5; outside or NaN becomes 1.0 | at once (6.3) |
 | `Controls.InteractionAwareTurning` | bool | false | | at once |
+| `Controls.TurnOnlyStick` | bool | false | | at once |
 | `Controls.DpadEmulation` | bool | false | | at once |
 | `Controls.RecenterGesture` | bool | false | | at once |
 | `Controls.HudToggleGesture` | bool | false | | at once |
@@ -338,6 +340,7 @@ With the v2 defaults the two new objects parse to:
     "HudToggleGesture": false,
     "InteractionAwareTurning": false,
     "RecenterGesture": false,
+    "TurnOnlyStick": false,
     "VrOffHotkey": false
 }
 ```
@@ -489,6 +492,28 @@ reason about; Camera Speed keeps its stock meaning for flat play]. Camera
 Speed stays enabled in VR (06 §5.3). The options page's description of
 `SmoothTurnSpeed` (12.2) names it by its label, so the player finds the
 item it means.
+
+### 4.6 Turn-only stick
+
+**Required result** (`Controls.TurnOnlyStick`). With the key on, in the
+thumbstick scheme (04 §5.3, §5.4) the right stick's Y never presses
+previous or next weapon (map 0 0x1A / 0x1B): a turn pushed a little up or
+down does not change the weapon. Turning (the stick's X, 4.1) is
+unchanged, and so is the stick's Y as the game's look Y during an
+interaction (04 §5.8.5), which a two-handed lever needs. Every other way to
+select a weapon stays: the radial menu, the d-pad left and right (7, a
+controller's own d-pad) and the shoulder holsters (8.4). With the key off,
+the stick selects weapons as in v1 (04 §5.3).
+
+[User requirement of 2026-12-06. Reason: a player turning with the stick
+rarely pushes it exactly sideways; when the push is more up or down than
+sideways, v1 reads it as a weapon change, so the weapon changes in the
+middle of a turn. Players who cycle weapons with the stick keep v1's
+behaviour, which is the default (20 §1.1).]
+
+The touchpad scheme (04 §5.2) has no weapon selection, so the key changes
+nothing there. The key does not change the glyphs (10): no glyph names the
+right stick's weapon role.
 
 ## 5. Comfort vignette
 
@@ -877,6 +902,7 @@ player-visible effect):
 | Smooth turn (4.2) | a fixed step per frame | degrees per second from a monotonic clock | a per-frame step turns faster at a higher frame rate and slows in a heavy scene |
 | Snap repeat (4.3) | 500 ms | 300 ms (v1) | 05 §3.2c's reason holds; 150 to 1000 ms is a setting |
 | Turning in interactions (4.4) | blocked always | a setting, default v1 | v1's behaviour is the default (20 §1.1) |
+| Weapon selection on the turn stick (4.6) | removed for thumbstick controllers | a setting, default v1 | v1's players cycle weapons with the stick, and v1's behaviour is the default (20 §1.1); a player who changes weapons while turning turns the setting on |
 | Lean while hiding (9.2) | writing the pad's raw left stick values | the movement actions through the virtual pad | the same effect in the game (the game's tutorial names the move stick, 2.3); one route for every VR input keeps one owner per input (20 §5) |
 | Button layout (04 §5.3) | interact A, reload B, map X, pause Y | v1's layout (Y flashlight, pause on the menu button) | v1's players know it; the runtime's binding UI lets a player move any function |
 
@@ -1126,6 +1152,13 @@ style is in brackets.
 d-pad glyphs of 7 (10.1) and the rows of v2 features still apply while
 their keys are in effect.
 
+**With `Controls.TurnOnlyStick` on** (4.6), whatever
+`Controls.ControllerGlyphs` says, every thumbstick list leaves out its
+`Next Weapon` | `Right Thumbstick Up` and `Previous Weapon` |
+`Right Thumbstick Down` rows (04 §5.7 rows 13 and 14) [project decision:
+the page lists only controls that work; the stick no longer selects
+weapons]. The touchpad list has no such rows.
+
 ## 11. OpenXR as the default runtime
 
 This changes a v1 default (06 §1, ANSWERS r4) and is a **user decision**
@@ -1273,17 +1306,18 @@ greyed, its slider shows the switch's value, and its description is
 | # | Label | Kind | Values shown | Key | Description line |
 |---|---|---|---|---|---|
 | 1 | `No Turning During Interactions` | toggle | on / off | `Controls.InteractionAwareTurning` | `The stick does not turn you at keypads, terminals, levers and other interactions` |
-| 2 | `D-Pad Emulation` | toggle | on / off | `Controls.DpadEmulation` | `The left stick is the D-pad in menus and interactions, or while you hold its click` |
-| 3 | `Recenter Gesture` | toggle | on / off | `Controls.RecenterGesture` | `Hold both grips with both hands at your face to recenter` |
-| 4 | `HUD Toggle Gesture` | toggle | on / off | `Controls.HudToggleGesture` | `Left hand at your head and Map Menu hides or shows the HUD, prompts included` |
-| 5 | `Holster Gestures` | toggle | on / off | `Controls.HolsterGestures` | `Grip over a shoulder: weapons. Left hip: flashlight. Chest: motion tracker` |
-| 6 | `Lean While Hiding` | toggle | on / off | `Controls.HidingLean` | `Lean in a hiding place by leaning your head` |
-| 7 | `Hold Breath Gesture` | toggle | on / off | `Controls.HoldBreathGesture` | `Cover your mouth with a hand to hold your breath while hiding` |
-| 8 | `Per-Controller Glyphs` | toggle | on / off | `Controls.ControllerGlyphs` | `Button prompts show the buttons of the controllers you are holding` |
-| 9 | `VR Off Hotkey` | toggle | on / off | `Controls.VrOffHotkey` | `Hold Right Ctrl + Right Shift + F10 for 1 second to turn VR off until restart` |
-| 10 | `Crash-Safe Log` | toggle | on / off | `Controls.CrashSafeLog` | `Requires restart! Writes the log to disk at once, so it survives a system crash` |
+| 2 | `Turn-Only Stick` | toggle | on / off | `Controls.TurnOnlyStick` | `The right stick only turns: pushing it up or down does not change the weapon` |
+| 3 | `D-Pad Emulation` | toggle | on / off | `Controls.DpadEmulation` | `The left stick is the D-pad in menus and interactions, or while you hold its click` |
+| 4 | `Recenter Gesture` | toggle | on / off | `Controls.RecenterGesture` | `Hold both grips with both hands at your face to recenter` |
+| 5 | `HUD Toggle Gesture` | toggle | on / off | `Controls.HudToggleGesture` | `Left hand at your head and Map Menu hides or shows the HUD, prompts included` |
+| 6 | `Holster Gestures` | toggle | on / off | `Controls.HolsterGestures` | `Grip over a shoulder: weapons. Left hip: flashlight. Chest: motion tracker` |
+| 7 | `Lean While Hiding` | toggle | on / off | `Controls.HidingLean` | `Lean in a hiding place by leaning your head` |
+| 8 | `Hold Breath Gesture` | toggle | on / off | `Controls.HoldBreathGesture` | `Cover your mouth with a hand to hold your breath while hiding` |
+| 9 | `Per-Controller Glyphs` | toggle | on / off | `Controls.ControllerGlyphs` | `Button prompts show the buttons of the controllers you are holding` |
+| 10 | `VR Off Hotkey` | toggle | on / off | `Controls.VrOffHotkey` | `Hold Right Ctrl + Right Shift + F10 for 1 second to turn VR off until restart` |
+| 11 | `Crash-Safe Log` | toggle | on / off | `Controls.CrashSafeLog` | `Requires restart! Writes the log to disk at once, so it survives a system crash` |
 
-`Map Menu` in item 4's description is the controls help's name for the
+`Map Menu` in item 5's description is the controls help's name for the
 Map input (04 §5.7), so the player finds the button there.
 
 ### 12.3 State rules
@@ -1528,6 +1562,12 @@ On the 2015 build, headset worn, with OpenVR and with OpenXR unless noted.
 19. `HoldBreathGesture` on, at the breathing prompt: a hand over the mouth
     holds the breath as the right grip does, and moving it away lets go;
     the log shows the breath held and released (confirms 19 item 4).
+20. r13: `TurnOnlyStick` on, thumbstick controllers: pushing the right
+    stick straight up or down in play changes no weapon, and turning
+    still works; at a two-handed lever the stick pushed down still pulls
+    it (04 acceptance item 30); the controls help has no `Next Weapon` or
+    `Previous Weapon` row; the radial menu still selects weapons. With the
+    key off, the stick changes weapons as in v1.
 
 ## 19. Open questions
 
@@ -1587,6 +1627,10 @@ the stick then does not cycle weapons (04 §5.8.5). It does not change 7
 is the stick's X).
 
 Not made here; to be applied in a later revision:
+
+- `04-input.md` §5.3, §5.8.5: previous / next weapon also need
+  `Controls.TurnOnlyStick` off (4.6); §5.7: rows 13 and 14 left out with
+  it on (10.3).
 
 - `04-input.md` §2.4: name the map actions from the table of 2.1 (map 0
   0x27 / 0x28 `tab_left` / `tab_right`; map 1 1 `cancel`, 9 `craft_item`,
